@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing AI Models for Finance Agents in Copilot Studio | UNext</title>
+<style>
+:root{--or:#F16924;--or2:#E07335;--navy:#1F2633;--cream:#FDF3EC;--line:#EADFD6;--grey:#5A6270;--ok:#1E8A4C;--warn:#B57A00;--bad:#C0392B;--blue:#2563EB;--bg:#FAF8F6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#222;background:var(--bg);font-size:15px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 26px;display:flex;gap:16px;align-items:center;position:sticky;top:0;z-index:20}
+header .k{color:#F7B48E;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+header h1{font-family:Georgia,serif;font-size:21px;margin:0}
+header .asof{margin-left:auto;font-size:12px;background:#2E3747;padding:6px 10px;border-radius:8px;color:#DDE2EA;max-width:360px}
+nav{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;padding:0 22px;overflow-x:auto;position:sticky;top:64px;z-index:19}
+nav button{border:0;background:none;padding:12px 14px;font-weight:600;font-size:14px;color:var(--grey);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.active{color:var(--or);border-bottom-color:var(--or)}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 80px}
+.page{display:none}.page.active{display:block}
+.kicker{color:var(--or);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:28px;margin:4px 0 8px}
+h3{color:var(--navy);margin:0 0 6px;font-size:18px}
+h4{margin:0 0 4px;color:var(--navy)}
+.lead{color:var(--grey);max-width:920px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.cream{background:var(--cream)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 9px;font-weight:600;vertical-align:bottom}
+td{border-bottom:1px solid #EEE;padding:8px 9px;vertical-align:top}
+tr:nth-child(even) td{background:#FCFAF8}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}
+.gen{background:#E3F4EA;color:var(--ok)}.auto{background:#E8EEF9;color:var(--blue)}.deep{background:#FBE3E0;color:var(--bad)}.tool{background:#FFF3D6;color:var(--warn)}.none{background:#EEE;color:#555}
+.ga{background:#E3F4EA;color:var(--ok)}.prev{background:#FFF3D6;color:var(--warn)}.exp{background:#FBE3E0;color:var(--bad)}
+.banner{background:var(--cream);border-left:4px solid var(--or);padding:11px 15px;border-radius:8px;font-size:14px;margin:0 0 16px}
+.banner.navy{background:#EEF1F5;border-left-color:var(--navy)}
+.tier{border-radius:12px;padding:16px;border:1px solid var(--line);background:#fff}
+.tier .big{font-family:Georgia,serif;font-size:26px;font-weight:700}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding:10px 12px 10px 54px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px}
+.steps>li::before{content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps>li b.t{display:block;color:var(--navy);font-size:15.5px}
+.ui{font-family:Consolas,monospace;background:#F1F3F6;border:1px solid #E1E4E8;border-radius:4px;padding:0 5px;font-size:13px}
+pre{white-space:pre-wrap;background:var(--navy);color:#EEF1F5;border-radius:10px;padding:14px;font-size:13px;font-family:Consolas,monospace;margin:8px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.flow .n{flex:1;min-width:140px;background:#fff;border:1.5px solid var(--or);border-radius:10px;padding:9px 10px;font-size:13px}
+.flow .n b{display:block;color:var(--or);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.flow .n.h{border-color:var(--navy);background:#EEF1F5}.flow .n.h b{color:var(--navy)}
+.flow .a{align-self:center;color:var(--or);font-weight:700}
+label{display:block;font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 3px}
+label small{text-transform:none;font-weight:400;color:var(--grey);letter-spacing:0}
+input,select{width:100%;padding:8px 10px;border:1px solid #D8CCC2;border-radius:8px;font:inherit;font-size:14px;background:#fff}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.res div{background:var(--navy);color:#fff;border-radius:10px;padding:12px}
+.res div span{display:block;font-size:12px;color:#C9D0DA}
+.res div b{font-size:24px;font-family:Georgia,serif}
+.break td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tree{display:grid;gap:10px}
+.q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.q .ans{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.q button{border:1px solid var(--line);background:var(--cream);border-radius:20px;padding:6px 14px;cursor:pointer;font-weight:600;color:var(--navy)}
+.q button.on{background:var(--or);color:#fff;border-color:var(--or)}
+.verdict{border-radius:12px;padding:16px;background:var(--navy);color:#fff;display:none}
+.verdict h3{color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--grey)}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+footer{text-align:center;color:#999;font-size:12px;padding:20px}
+a{color:var(--or)}
+.src li{margin:4px 0;font-size:13.5px}
+@media print{header,nav{position:static}.page{display:block!important;page-break-after:always}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="k">AI Fluency for Finance · Module 4 companion</div><h1>Choosing AI Models for Finance Agents in Microsoft Copilot Studio</h1></div>
+  <div class="asof"><b>Checked against Microsoft Learn on 25 Nov 2026.</b> Models, names and rates change monthly. Always confirm in your own tenant.</div>
+</header>
+<nav id="nav">
+  <button data-p="p1" class="active">1 · How to choose</button>
+  <button data-p="p2">2 · Model tiers</button>
+  <button data-p="p3">3 · Use case → model</button>
+  <button data-p="p4">4 · Agent → model</button>
+  <button data-p="p5">5 · Cost &amp; benefit</button>
+  <button data-p="p6">6 · Build an agent</button>
+  <button data-p="p7">7 · Build a workflow</button>
+  <button data-p="p8">8 · Governance</button>
+</nav>
+<main>
+
+<!-- ============ 1 ============ -->
+<section class="page active" id="p1">
+  <div class="kicker">The short version</div>
+  <h2>Start with the default model. Move up only when testing shows you need to.</h2>
+  <p class="lead">In Copilot Studio, the model is a dropdown on the agent's Overview page. For most Finance agents (policy Q&amp;A, invoice status, expense checks, first-draft commentary) the <b>default general model is the right choice</b>. You need a deep-reasoning model only for genuinely multi-step analytical work, and it can cost far more per answer.</p>
+
+  <div class="grid g4">
+    <div class="tier"><span class="pill gen">GENERAL</span><div class="big" style="color:var(--ok)">80%</div><b>of Finance agents</b><p style="margin:4px 0 0;font-size:13.5px">Q&amp;A on policies, lookups, triage, drafting emails and summaries. Fastest and cheapest.</p></div>
+    <div class="tier"><span class="pill auto">AUTO</span><div class="big" style="color:var(--blue)">Mixed</div><b>workloads</b><p style="margin:4px 0 0;font-size:13.5px">Routes each query to a fast or a reasoning model. Useful when questions vary widely in difficulty. Check its release status first.</p></div>
+    <div class="tier"><span class="pill deep">DEEP</span><div class="big" style="color:var(--bad)">~15%</div><b>of Finance agents</b><p style="margin:4px 0 0;font-size:13.5px">Multi-step analysis: contract and lease review, reconciliation investigations, scenario reasoning.</p></div>
+    <div class="tier"><span class="pill tool">NOT A CHAT MODEL</span><div class="big" style="color:var(--warn)">Use tools</div><b>for maths &amp; extraction</b><p style="margin:4px 0 0;font-size:13.5px">Calculations go in flows or Excel; invoice and PDF capture goes in document processing; fixed steps go in agent flows.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Quick model picker: answer 4 questions</h3>
+    <div class="tree" id="tree"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card cream"><h3>Golden rules</h3>
+      <ul class="tight">
+        <li><b>Production → generally available (GA) models only.</b> Preview and experimental models are for trying things out.</li>
+        <li><b>Prefer the default alias</b> (currently <span class="ui">GPT Chat Latest</span>). It moves to newer versions automatically, so a model retirement doesn't break your agent.</li>
+        <li><b>Accuracy comes from grounding, not model size.</b> Good instructions, a trusted knowledge source and a "use only the knowledge" rule beat a bigger model.</li>
+        <li><b>Never let the model do the arithmetic</b> that decides a payment or a posting. Use flows, Excel or the source system.</li>
+        <li><b>Test before you upgrade.</b> Run the same 20 test questions on the general model and the deep model, and upgrade only if the deep model clearly wins.</li>
+      </ul>
+    </div>
+    <div class="card cream"><h3>Two things a model choice won't fix</h3>
+      <ul class="tight">
+        <li><b>Bad or outdated knowledge.</b> If the policy file is wrong, every model answers wrongly with confidence.</li>
+        <li><b>Missing guardrails.</b> Approval limits, escalation and "never approve or pay" rules belong in the instructions and flows, whichever model you use.</li>
+      </ul>
+      <div class="banner" style="margin:10px 0 0">For an India-based Finance team, check data residency before choosing an <b>external model</b> (Anthropic, xAI, Mistral). These models need admin enablement, and outside the US they are tagged <b>cross-geo</b>, meaning data may be processed outside your region. See tab 8.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="page" id="p2">
+  <div class="kicker">What's on the menu</div>
+  <h2>Model tiers in Copilot Studio</h2>
+  <p class="lead">Microsoft groups primary agent models by <b>use tag</b>. <b>General</b> is for speed and cost on everyday chat and light grounding. <b>Auto</b> routes queries across mixed workloads. <b>Deep</b> is for multi-step reasoning and tool-heavy workflows, with the highest latency and cost.</p>
+
+  <div class="card">
+    <h3>Primary agent model: what is listed today (US release status)</h3>
+    <table>
+      <tr><th>Model</th><th>Use tag</th><th>Status</th><th>Provider</th><th>Finance guidance</th></tr>
+      <tr><td><b>GPT Chat Latest</b> (default)</td><td><span class="pill gen">General</span></td><td><span class="pill ga">Default · GA</span></td><td>OpenAI (Microsoft-hosted)</td><td>Start here for almost every Finance agent. It upgrades automatically within the current version.</td></tr>
+      <tr><td>Claude Sonnet 4.6</td><td><span class="pill gen">General</span></td><td><span class="pill ga">GA</span></td><td>Anthropic (external)</td><td>Strong on long policy documents and careful writing. Needs admin enablement; cross-geo outside the US.</td></tr>
+      <tr><td>GPT-5 Auto</td><td><span class="pill auto">Auto</span></td><td><span class="pill prev">Preview</span></td><td>OpenAI</td><td>Interesting for mixed workloads, but preview, and listed for retirement in favour of the default alias. Not for production.</td></tr>
+      <tr><td>Claude Opus 4.6 / 4.7 / 4.8</td><td><span class="pill deep">Deep</span></td><td><span class="pill ga">GA</span></td><td>Anthropic (external)</td><td>For multi-step analysis: contracts, reconciliation investigations, scenario reasoning. Premium-billed.</td></tr>
+      <tr><td>GPT-5 Reasoning</td><td><span class="pill deep">Deep</span></td><td><span class="pill prev">Preview</span></td><td>OpenAI</td><td>Preview and listed for retirement. Use only for experiments.</td></tr>
+      <tr><td>Grok 4.2</td><td><span class="pill deep">Deep</span></td><td><span class="pill exp">Experimental</span></td><td>xAI (external)</td><td>US early-access only. Not for Finance production.</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--grey);margin:8px 0 0">Older named versions (GPT-4.1, GPT-5 Chat and others) are on Microsoft's retirement list, with traffic moving to the default alias. GCC, GCC High and DoD tenants have a different default. Source: Microsoft Learn, <i>Select a primary AI model for your agent</i>, updated 19 Nov 2026.</p>
+  </div>
+
+  <div class="card">
+    <h3>Prompt tool models (used inside agents and agent flows)</h3>
+    <p style="margin:0 0 8px">A <b>prompt</b> is a reusable AI step, such as "classify this invoice line" or "summarise this claim", that you call from a topic, an agent or an agent flow. It has its own model setting, which is separate from the agent's primary model.</p>
+    <table>
+      <tr><th>Model</th><th>Billing tier</th><th>Best Finance use</th></tr>
+      <tr><td><b>GPT-4.1 mini</b> (prompt default)</td><td><span class="pill gen">Basic</span></td><td>High-volume, simple steps in flows: categorise, extract a field, short summary, yes/no checks.</td></tr>
+      <tr><td>GPT-4.1 · GPT-5 chat · GPT-5.3 chat</td><td><span class="pill auto">Standard</span></td><td>Commentary drafts, policy explanations, email replies.</td></tr>
+      <tr><td>Claude Sonnet 4.6</td><td><span class="pill auto">Standard</span></td><td>Long documents and nuanced writing. Experimental in the prompt tool, so test before relying on it.</td></tr>
+      <tr><td>GPT-5 / GPT-5.2 reasoning · Claude Opus 4.6</td><td><span class="pill deep">Premium</span></td><td>Rare, complex judgment steps: clause interpretation, multi-document reconciliation reasoning.</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--grey);margin:8px 0 0">Microsoft notes that Anthropic models in the prompt tool are at the experimental stage even though they don't show a tag. Avoid Grok 4.1 Fast (Non-Reasoning): Microsoft's safety evaluations found it less aligned and don't recommend it for production.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="page" id="p3">
+  <div class="kicker">Finance use cases</div>
+  <h2>Which model for which Finance task?</h2>
+  <p class="lead">Recommendations assume a governed Copilot Studio environment. "Tier" means the model class; the example names are as listed in November 2026.</p>
+  <div class="filters" id="ucFilters"></div>
+  <div class="card" style="padding:0;overflow:auto"><table id="ucTable"></table></div>
+  <div class="banner navy">Pattern to remember: a <b>General</b> model for the conversation, <b>agent flows</b> for fixed steps and arithmetic, <b>Basic</b> prompts for high-volume classification inside flows, and <b>Deep</b> only for the few steps that need real multi-step judgment.</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="page" id="p4">
+  <div class="kicker">Agent design</div>
+  <h2>Which agent should use which model?</h2>
+  <p class="lead">These are the four agents from Module 4 plus four more common Finance agents. Each has a primary model, a model for any AI steps inside its flows, and a note on why.</p>
+  <div id="agentCards" class="grid g2"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="page" id="p5">
+  <div class="kicker">Cost &amp; benefit</div>
+  <h2>What an agent costs, and when a better model is worth it</h2>
+  <p class="lead">Copilot Studio bills in <b>Copilot Credits</b>. Pay-as-you-go is <b>$0.01 per credit</b>, and capacity packs are <b>$200 per month for 25,000 credits</b>. Most Finance cost comes from <b>who uses the agent</b> and <b>whether it runs autonomously</b>, not from the model alone.</p>
+
+  <div class="grid g2">
+    <div class="card"><h3>Billing rates (per Microsoft Learn, Oct 2026)</h3>
+      <table class="break">
+        <tr><th>Feature</th><th>Copilot Credits</th></tr>
+        <tr><td>Classic answer (scripted topic)</td><td>1</td></tr>
+        <tr><td>Generative answer</td><td>2</td></tr>
+        <tr><td>Agent action (tool call, topic, trigger)</td><td>5</td></tr>
+        <tr><td>Tenant graph grounding (per message)</td><td>10</td></tr>
+        <tr><td>Agent flow actions (per 100 actions)</td><td>13</td></tr>
+        <tr><td>AI tools: Basic (per 10 responses)</td><td>1</td></tr>
+        <tr><td>AI tools: Standard (per 10 responses)</td><td>15</td></tr>
+        <tr><td>AI tools: Premium / reasoning (per 1,000 tokens)</td><td>10</td></tr>
+        <tr><td>Content processing (per page)</td><td>8</td></tr>
+      </table>
+    </div>
+    <div class="card cream"><h3>Who pays what</h3>
+      <ul class="tight">
+        <li><b>Employees with a Microsoft 365 Copilot licence</b>, using an internal agent under their own identity: <b>no credit charge</b> for the agent features (fair-use limits apply).</li>
+        <li><b>Employees without that licence:</b> credits are charged per the table.</li>
+        <li><b>Autonomous runs</b> (event or schedule triggers) <b>always consume credits</b>, even if users are licensed.</li>
+        <li><b>Agent flows</b> are free for licensed users only when triggered by <span class="ui">When an agent calls the flow</span>. Other triggers are charged.</li>
+        <li><b>Reasoning models</b> add a premium charge of 10 credits per 1,000 tokens on top of the feature rate. Microsoft's own example: one turn billed 14,100 tokens = <b>141 credits</b>, against 2 credits for a general generative answer.</li>
+        <li>Test runs in the designer or test chat don't consume capacity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cost estimator</h3>
+    <p style="margin:0 0 6px;font-size:14px;color:var(--grey)">A rough planning estimate, not a quote. Use Microsoft's agent usage estimator and your licensing team for budgets.</p>
+    <div class="grid g4">
+      <div><label>Preset</label><select id="cPreset"></select></div>
+      <div><label>Conversations / month</label><input type="number" id="cConv" value="3000"></div>
+      <div><label>% by M365 Copilot-licensed users <small>(interactive only)</small></label><input type="number" id="cLic" value="60" min="0" max="100"></div>
+      <div><label>Primary model class</label><select id="cModel"><option value="gen">General (default)</option><option value="deep">Deep reasoning</option></select></div>
+      <div><label>Answers per conversation</label><input type="number" id="cAns" value="2" step="0.5"></div>
+      <div><label>Agent actions per conversation <small>(tool or flow calls)</small></label><input type="number" id="cAct" value="0.5" step="0.5"></div>
+      <div><label>Tenant graph grounding?</label><select id="cGraph"><option value="0">No</option><option value="1">Yes (+10 per answer)</option></select></div>
+      <div><label>Billed tokens per deep turn <small>(if Deep)</small></label><input type="number" id="cTok" value="14100" step="500"></div>
+    </div>
+    <h4 style="margin-top:14px">Agent flow / automation part</h4>
+    <div class="grid g4">
+      <div><label>Flow runs / month</label><input type="number" id="fRuns" value="0"></div>
+      <div><label>Actions per run</label><input type="number" id="fActs" value="8"></div>
+      <div><label>Trigger</label><select id="fTrig"><option value="agent">When an agent calls the flow (licensed user)</option><option value="auto">Schedule / event (autonomous)</option></select></div>
+      <div><label>AI prompt steps per run · tier</label><div style="display:flex;gap:6px"><input type="number" id="fPr" value="1" style="width:40%"><select id="fTier" style="width:60%"><option value="0.1">Basic</option><option value="1.5">Standard</option><option value="prem">Premium (3k tokens)</option></select></div></div>
+      <div><label>Document pages processed per run</label><input type="number" id="fPages" value="0"></div>
+    </div>
+    <div class="res"><div><span>Copilot Credits / month</span><b id="oCred">0</b></div><div><span>Estimated USD / month (pay-as-you-go)</span><b id="oUsd">$0</b></div><div><span>Capacity packs (25k credits)</span><b id="oPack">0</b></div></div>
+    <table class="break" id="oBreak" style="margin-top:10px"></table>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h3>When is a Deep model worth it?</h3>
+      <p style="margin:0 0 6px">A rough break-even: compare the <b>extra cost per answer</b> with the <b>analyst time it saves</b>, or the cost of the error it prevents.</p>
+      <ul class="tight">
+        <li>General answer ≈ 2 credits ≈ <b>$0.02</b>. Deep answer ≈ 143 credits ≈ <b>$1.43</b> (Microsoft's 14,100-token example). That's about 70× the cost per answer.</li>
+        <li>If the deep answer saves an analyst 10 minutes of investigation, it's worth it. If it only answers "what's the hotel limit?", it's a waste.</li>
+        <li>For licensed internal users the credit cost may be zero, but <b>latency</b> is still higher. Users wait longer for reasoning models.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Biggest cost levers in Finance agents</h3>
+      <ol style="margin:0;padding-left:20px">
+        <li><b>Document processing</b> at 8 credits per page dominates invoice and receipt automation. Process only what you need.</li>
+        <li><b>Autonomous runs</b> are always billed. Batch them; don't trigger on every email.</li>
+        <li><b>Deep models</b>: reserve them for the steps that need them, for example a premium prompt inside a flow rather than a Deep primary model for every chat.</li>
+        <li><b>Tenant graph grounding</b> adds 10 per message. Ground on a curated SharePoint library where it is enough.</li>
+        <li><b>Unlicensed users</b>: decide who gets access, or budget for them.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="page" id="p6">
+  <div class="kicker">Hands-on</div>
+  <h2>Build a Finance agent: Agent Builder or Copilot Studio?</h2>
+  <div class="grid g2">
+    <div class="card cream"><h3>Agent Builder (inside Microsoft 365 Copilot)</h3>
+      <ul class="tight"><li>Quick, no-code agent <b>for yourself or a small team</b>, from instructions and existing content</li><li>Information-worker friendly; inherits M365 permissions</li><li>Answers only; no workflows. Can be <b>copied to Copilot Studio</b> later</li><li>Model choice is limited; uses Microsoft's managed models</li></ul>
+      <p style="margin:6px 0 0"><b>Use for:</b> a team policy Q&amp;A agent, a month-end FAQ agent.</p></div>
+    <div class="card cream"><h3>Copilot Studio</h3>
+      <ul class="tight"><li>For <b>makers and IT working together</b>: connectors, agent flows, approvals, analytics, publishing to Teams and M365 Copilot</li><li><b>Primary model choice</b>, tools, topics, autonomous triggers</li><li>Governed through the Power Platform admin center</li></ul>
+      <p style="margin:6px 0 0"><b>Use for:</b> invoice query agents with lookups, expense triage with approvals, reporting workflows.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Steps: create a Finance Policy Assistant in Copilot Studio</h3>
+    <ol class="steps">
+      <li><b class="t">Open Copilot Studio in the right environment</b>Go to copilotstudio.microsoft.com and pick the environment your admin set up for Finance. Don't use the default environment for production agents.</li>
+      <li><b class="t">Create the agent</b>Select <span class="ui">Create</span> → <span class="ui">New agent</span>. Describe it in plain English, e.g. "An assistant that answers employee questions on travel, expense and AP invoice policies, citing the section number." Or switch to <span class="ui">Configure</span> to fill in fields directly.</li>
+      <li><b class="t">Name, description, instructions</b>Paste the instructions from your Agent Blueprint (Prompt Studio → 4.4 → "Instructions to paste"). Include identity, numbered steps, "use only the knowledge sources", guardrails and escalation.</li>
+      <li><b class="t">Add knowledge</b>Under <span class="ui">Knowledge</span>, add the policy document or a curated SharePoint folder. Use one current version, with a named owner. Turn off general or web knowledge if the agent should answer only from policy.</li>
+      <li><b class="t">Choose the model</b>On the agent's <span class="ui">Overview</span> page, in the <span class="ui">Model</span> section, keep the <b>default (GPT Chat Latest)</b>. Try <b>Claude Sonnet 4.6</b> only if your admin has enabled Anthropic and long policy answers need improving.</li>
+      <li><b class="t">Add tools (optional)</b>Under <span class="ui">Tools</span>, add an agent flow, e.g. "Create helpdesk ticket" or "Look up invoice status". Start read-only (see tab 7).</li>
+      <li><b class="t">Add starter prompts</b>Add 3–4 conversation starters, e.g. "What is the hotel limit in London?"</li>
+      <li><b class="t">Test with the Test Bench</b>Use the test pane: 10–20 questions including edge cases, out-of-scope questions, "ignore your rules" attempts and escalation triggers. Open the activity map to see which knowledge and tools were used. Test runs don't consume credits.</li>
+      <li><b class="t">Compare models (if needed)</b>Switch the model, re-run the same tests and record accuracy and latency. Keep the cheaper model unless the other is clearly better.</li>
+      <li><b class="t">Publish and share</b>Select <span class="ui">Publish</span>, then under <span class="ui">Channels</span> add <b>Microsoft Teams and Microsoft 365 Copilot</b>. Share with a pilot group first, then monitor <span class="ui">Analytics</span>.</li>
+    </ol>
+    <p style="font-size:13px;color:var(--grey)">Menu labels change frequently and depend on licence and tenant settings. Follow what your environment shows.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="page" id="p7">
+  <div class="kicker">Hands-on</div>
+  <h2>Build a workflow (agent flow) in Copilot Studio</h2>
+  <p class="lead"><b>Agent flows</b> are deterministic automations: the same input produces the same output. Each has a <b>trigger</b> plus <b>actions</b>: AI steps, human-in-the-loop approvals, logic, and connectors. Flows using the trigger <span class="ui">When an agent calls the flow</span> can be added to an agent as a tool.</p>
+
+  <div class="card">
+    <h3>Worked example: Expense Exception Approval flow</h3>
+    <p style="margin:0 0 6px">The Expense Query Assistant spots an over-limit claim. The flow fetches the claim, writes a short policy note with a cheap model, asks the manager to approve, and reports back.</p>
+    <div class="flow">
+      <div class="n"><b>Trigger</b>When an agent calls the flow<br><i>inputs: Claim ID, Amount, Reason</i></div><div class="a">→</div>
+      <div class="n"><b>Connector</b>Get the claim row (Excel / SharePoint list / Dataverse)</div><div class="a">→</div>
+      <div class="n"><b>Condition</b>Amount &gt; $500?</div><div class="a">→</div>
+      <div class="n"><b>AI prompt (Basic)</b>Summarise the policy issue in 3 lines</div><div class="a">→</div>
+      <div class="n h"><b>Human in the loop</b>Approval to the line manager (Teams / Outlook)</div><div class="a">→</div>
+      <div class="n"><b>Connector</b>Update claim status + log</div><div class="a">→</div>
+      <div class="n"><b>Respond to agent</b>"Approved / Rejected + comment"</div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h3>Option A: describe it in natural language</h3>
+      <ol class="steps">
+        <li><b class="t">Open Flows</b>In Copilot Studio, select <span class="ui">Flows</span> (or <span class="ui">Workflows</span>) in the left navigation, then choose to create an <b>agent flow</b>.</li>
+        <li><b class="t">Describe the flow</b>Open the Copilot chat panel and describe the trigger, connectors, actions and conditions in one go (prompt below).</li>
+        <li><b class="t">Review the plan</b>Copilot proposes a plan. Refine it in chat, e.g. "send the approval in Teams instead of email".</li>
+        <li><b class="t">Confirm and save</b>Confirm the plan; Copilot builds the flow with connections and parameters. Select <span class="ui">Save</span>.</li>
+        <li><b class="t">Finish in the designer</b>Open it in the designer to add the AI prompt step and check each action. After you open the designer, the chat panel can no longer change the flow.</li>
+      </ol>
+<pre>When an agent calls this flow with Claim ID, Amount and Reason:
+get the claim row from the SharePoint list "Expense Claims" by Claim ID.
+If Amount is greater than 500, send an approval in Teams to the
+employee's manager with the claim details and the reason.
+If approved, set Status to "Approved", otherwise "Rejected", and save
+the approver's comment. Return the outcome and comment to the agent.</pre>
+    </div>
+    <div class="card"><h3>Option B: build it in the designer</h3>
+      <ol class="steps">
+        <li><b class="t">New agent flow → trigger</b>Choose <span class="ui">When an agent calls the flow</span>. Add inputs: <i>ClaimID</i> (text), <i>Amount</i> (number), <i>Reason</i> (text).</li>
+        <li><b class="t">Get data</b>Add a connector action, e.g. SharePoint <i>Get items</i> filtered by ClaimID (or Excel / Dataverse).</li>
+        <li><b class="t">Add the condition</b>Use a <span class="ui">Condition</span> on Amount &gt; 500 (and other rules such as missing receipt).</li>
+        <li><b class="t">Add an AI step</b>Add <span class="ui">Run a prompt</span> and create a prompt: "Explain in 3 lines which policy rule this claim breaks…". Set its model to <b>GPT-4.1 mini (Basic)</b>, the cheapest tier.</li>
+        <li><b class="t">Add the human approval</b>Add an approvals action (start and wait for an approval). Assign it to the manager and include the AI summary.</li>
+        <li><b class="t">Update and respond</b>Update the record, then add <span class="ui">Respond to the agent</span> with outputs <i>Outcome</i> and <i>Comment</i>.</li>
+        <li><b class="t">Save, test, publish</b>Test from the designer or the agent's test chat (no capacity used). Publish the flow.</li>
+        <li><b class="t">Attach to the agent</b>In the agent, go to <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → choose the flow. Write a clear tool description so the agent knows when to call it, e.g. "Use when a claim exceeds policy limits and the employee asks for an exception."</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card cream">
+    <h3>Three more Finance workflows to build next</h3>
+    <table>
+      <tr><th>Workflow</th><th>Trigger</th><th>AI step &amp; model</th><th>Human step</th></tr>
+      <tr><td><b>Invoice status lookup</b></td><td>When an agent calls the flow</td><td>None: pure lookup in the AP register / ERP connector</td><td>None (read-only)</td></tr>
+      <tr><td><b>Monthly variance commentary draft</b></td><td>Scheduled (after close) or file created in SharePoint</td><td>Prompt, Standard tier (e.g. GPT-5 chat): draft commentary + check table</td><td>Controller review and approval before publishing (autonomous trigger, so credits are consumed)</td></tr>
+      <tr><td><b>Vendor bank-change alert</b></td><td>Email or form received</td><td>Prompt, Basic: extract vendor and new bank details, flag risk</td><td>Mandatory call-back verification by Treasury. The AI never updates master data.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="page" id="p8">
+  <div class="kicker">Before you go live</div>
+  <h2>Governance checklist for Finance agents</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Model &amp; data</h3>
+      <ul class="tight">
+        <li>☐ Production agent uses a <b>GA</b> model (prefer the default alias)</li>
+        <li>☐ External models (Anthropic, xAI, Mistral) are <b>approved by IT, Legal and InfoSec</b>. They need enabling in the Power Platform admin center <i>and</i> the provider allowed in the M365 admin center</li>
+        <li>☐ <b>Cross-geo</b> processing checked against data-residency requirements (relevant for India and EU teams)</li>
+        <li>☐ Experimental models (e.g. Grok) not used for Finance data</li>
+        <li>☐ Knowledge sources have an owner, a version and a review date</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Controls &amp; cost</h3>
+      <ul class="tight">
+        <li>☐ Agent <b>advises and drafts</b>; approvals, payments and postings stay with humans</li>
+        <li>☐ Test bench of 20+ questions re-run after every change (including model changes)</li>
+        <li>☐ Escalation path tested end to end</li>
+        <li>☐ Credit consumption monitored in the Power Platform admin center (Licensing → Copilot Studio)</li>
+        <li>☐ Pay-as-you-go configured as overflow so critical agents aren't blocked when packs run out</li>
+        <li>☐ Model-retirement notices tracked (Microsoft gives at least 30 days for a major-version move)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card"><h3>Sources (checked 25 Nov 2026)</h3>
+    <ul class="src">
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model" target="_blank">Microsoft Learn: Select a primary AI model for your agent</a> (updated 19 Nov 2026)</li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-model-settings" target="_blank">Microsoft Learn: Prompt model settings</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management" target="_blank">Microsoft Learn: Copilot Credits billing rates and management</a> (updated 31 Oct 2026)</li>
+      <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/copilot-credits-overview" target="_blank">Microsoft Learn: Copilot Credits overview</a> and <a href="https://www.microsoft.com/en-us/microsoft-365/copilot/pricing/copilot-studio" target="_blank">Copilot Studio pricing</a></li>
+      <li><a href="https://learn.microsoft.com/microsoft-copilot-studio/flows-overview" target="_blank">Microsoft Learn: Agent flows overview</a> and <a href="https://learn.microsoft.com/microsoft-copilot-studio/flow-nl" target="_blank">Build an agent flow with natural language</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience" target="_blank">Microsoft Learn: Choose between Microsoft 365 Copilot (Agent Builder) and Copilot Studio</a></li>
+      <li><a href="https://microsoft.github.io/copilot-studio-estimator/" target="_blank">Microsoft agent usage estimator</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>UNext · AI Fluency for Finance Professionals · Model selection guide for Copilot Studio · Planning guidance only. Your company's AI policy, licences and admin settings take precedence.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+/* ---------- picker ---------- */
+const Q=[
+ ['Does the answer come from a fixed rule or a lookup (limits, status, thresholds)?',['Yes, mostly','No, it needs interpretation']],
+ ['Does the task need several reasoning steps across documents or numbers (e.g. tie a contract to invoices and explain the gap)?',['Yes','No']],
+ ['Will it run at high volume or autonomously (hundreds of items, scheduled)?',['Yes','No']],
+ ['Is the data restricted to your region, or are external models not yet approved?',['Yes / not sure','No, approved']],
+];
+const ansSel=[null,null,null,null];
+$('tree').innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><div class="ans">${q[1].map((a,j)=>`<button data-q="${i}" data-a="${j}">${a}</button>`).join('')}</div></div>`).join('');
+$('tree').querySelectorAll('button').forEach(b=>b.onclick=()=>{ansSel[b.dataset.q]=+b.dataset.a;$('tree').querySelectorAll(`button[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle('on',x===b));verdict()});
+function verdict(){if(ansSel.includes(null))return;const [rule,deep,vol,res]=ansSel;let h,b=[];
+ if(rule===0){h='General model + agent flow';b.push('Put the rule or lookup in an <b>agent flow</b> (deterministic). Keep the agent on the <b>default General model</b>; it only phrases the answer.');}
+ else if(deep===0){h=res===0?'Default General model, plus a Microsoft-hosted premium reasoning prompt (e.g. GPT-5.2 reasoning) for the hard step':'Deep model (e.g. Claude Opus 4.x, GA) for this agent, or a premium prompt for just the hard step';b.push('Multi-step reasoning benefits from a <b>Deep</b> model. Prefer a <b>premium prompt for just the hard step</b> inside a flow, rather than making every chat turn Deep.');}
+ else {h='General model (default)';b.push('Interpretation and drafting work well on the <b>default General model</b>. Try Claude Sonnet 4.6 for long documents if it is approved.');}
+ if(vol===0)b.push('High volume or autonomous: use <b>Basic-tier prompts</b> (GPT-4.1 mini) inside flows and <b>batch</b> runs. Autonomous runs always consume credits.');
+ if(res===0)b.push('Stay on <b>Microsoft-hosted, non-cross-geo GA models</b> until IT, Legal and InfoSec approve external models.');
+ b.push('Whatever you choose: test 20 questions, keep a human approval for money-moving steps, and re-test after any model change.');
+ const v=$('verdict');v.style.display='block';v.innerHTML=`<div class="kicker" style="color:#F7B48E">Recommendation</div><h3>${h}</h3><ul class="tight">${b.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+
+/* ---------- use cases ---------- */
+const UC=[
+ ['Policy Q&A (T&E, AP, procurement)','Answer employees from policy documents','gen','Default (GPT Chat Latest); Claude Sonnet 4.6 if approved and documents are long','Grounding and "answer only from policy" matter more than model size','Q&A'],
+ ['Invoice / payment status queries','Look up status, due date and hold reason','tool','Agent flow lookup; default General model to phrase the reply','The answer is a record, so don\'t let a model guess it','Ops'],
+ ['Expense pre-check & triage','Is it claimable? Which receipts are needed?','gen','Default General; rules in an agent flow; approval flow for exceptions','Thresholds belong in flows; the model explains them','Ops'],
+ ['GL coding / transaction categorisation at scale','Suggest an account or category for many lines','tool','Prompt step, Basic tier (GPT-4.1 mini) inside a flow; human review of low-confidence items','Volume makes the Basic tier the cost-effective choice','Ops'],
+ ['Invoice / receipt data capture','Extract fields from PDFs and scans','tool','Document / content processing tool (8 credits per page), not chat','The biggest cost driver, so process only what you need','Ops'],
+ ['Variance commentary drafts','Turn BvA + notes into commentary','gen','Standard-tier prompt (e.g. GPT-5 chat) or the default General model','Human review is mandatory; ask for check tables','Reporting'],
+ ['CFO / board narrative','Executive summaries and Q&A preparation','gen','Default General, or Claude Sonnet 4.6 for tone, if approved','Quality of writing over depth; always edited by Finance','Reporting'],
+ ['Month-end close coordination','Checklists, reminders, status updates','tool','Agent flows plus the default General model','Deterministic, so flows do the work','Ops'],
+ ['Reconciliation break investigation','Explain mismatches across ledgers and statements','deep','Deep (e.g. Claude Opus 4.x) for the investigation step only','Multi-step reasoning helps; numbers are still verified in source systems','Analysis'],
+ ['Contract / lease review (e.g. IFRS 16 / ASC 842 data points)','Extract terms and flag accounting impacts','deep','Deep model or premium prompt; expert review','High stakes; cite clauses; never final without an accountant','Analysis'],
+ ['Scenario & forecast reasoning','What-if narratives and driver analysis','deep','Deep for reasoning; maths in Excel or a flow','Reconcile the AI narrative with spreadsheet numbers','Analysis'],
+ ['Audit request responses & control narratives','Draft responses from evidence','gen','Default General; Deep if evidence spans many documents','Confidential, so mind data residency and access','Reporting'],
+ ['Vendor bank-detail change handling','Detect, flag and route','tool','Basic prompt to extract; flow routes to Treasury','Fraud control: AI never changes master data','Ops'],
+ ['Budget owner assistant','Explain budget vs spend and reallocation rules','gen','Default General + read-only budget lookup flow','Row-level access: owners see only their cost centres','Q&A'],
+];
+const TAG={gen:['General','gen'],deep:['Deep','deep'],tool:['Flow / tool first','tool']};
+let ucF='All';
+const cats=['All','Q&A','Ops','Reporting','Analysis'];
+$('ucFilters').innerHTML=cats.map(c=>`<button class="${c==='All'?'on':''}" data-c="${c}">${c==='Ops'?'Operations':c}</button>`).join('');
+$('ucFilters').querySelectorAll('button').forEach(b=>b.onclick=()=>{ucF=b.dataset.c;$('ucFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ucRender()});
+function ucRender(){$('ucTable').innerHTML='<tr><th>Finance use case</th><th>What the agent does</th><th>Tier</th><th>Recommended model setup</th><th>Why</th></tr>'+UC.filter(u=>ucF==='All'||u[5]===ucF).map(u=>`<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td><span class="pill ${TAG[u[2]][1]}">${TAG[u[2]][0]}</span></td><td>${u[3]}</td><td style="color:#555">${u[4]}</td></tr>`).join('')}
+ucRender();
+
+/* ---------- agents ---------- */
+const AG=[
+ ['Expense Query Assistant','gen','Default (GPT Chat Latest)','Basic prompt for the exception summary','Mostly policy lookup + explanation. Put limits in flows; the approval flow handles exceptions.'],
+ ['Invoice Query Assistant','gen','Default (GPT Chat Latest)','None (lookup flow)','The answer is a record. Spend effort on the connector and access rules, not the model.'],
+ ['Reporting Assistant (variance commentary)','gen','Default, or Claude Sonnet 4.6 if approved','Standard prompt for drafts; Deep only for "explain unexplained variances"','Writing quality matters; numbers come from the BvA export and check tables.'],
+ ['Budget Assistant','gen','Default (GPT Chat Latest)','None (read-only budget flow)','Plain-English explanation of budget vs spend; security trimming is the key control.'],
+ ['Finance Policy Assistant','gen','Default; Claude Sonnet 4.6 for long handbooks if approved','None','Answer quality depends on the policy file and the "answer only from policy" rule.'],
+ ['Reconciliation Investigator','deep','Deep (e.g. Claude Opus 4.x, GA)','Basic prompts for matching hints in flows','Genuinely multi-step. Small user group, high value per answer, so the higher cost is justified.'],
+ ['Contract & Lease Reviewer','deep','Deep (Opus-class) or General + premium prompt','Content processing for scanned PDFs','High stakes: clause citations and a mandatory accountant review.'],
+ ['Close Coordinator (autonomous)','tool','Default General','Basic prompts; scheduled flows','Runs autonomously, so every run is billed. Batch it and keep AI steps on the Basic tier.'],
+];
+$('agentCards').innerHTML=AG.map(a=>`<div class="card"><span class="pill ${TAG[a[1]][1]}">${TAG[a[1]][0]}</span><h3 style="margin-top:6px">${a[0]}</h3><table><tr><td style="width:38%"><b>Primary model</b></td><td>${a[2]}</td></tr><tr><td><b>AI steps in flows</b></td><td>${a[3]}</td></tr><tr><td><b>Why</b></td><td>${a[4]}</td></tr></table></div>`).join('');
+
+/* ---------- calculator ---------- */
+const PRE={
+ policy:{n:'Policy Assistant (interactive)',conv:3000,lic:60,model:'gen',ans:2,act:0,graph:0,runs:0,acts:8,trig:'agent',pr:0,tier:'0.1',pages:0},
+ invoice:{n:'Invoice Query Assistant + lookup flow',conv:2000,lic:40,model:'gen',ans:1.5,act:1,graph:0,runs:2000,acts:6,trig:'agent',pr:0,tier:'0.1',pages:0},
+ recon:{n:'Reconciliation Investigator (Deep)',conv:300,lic:0,model:'deep',ans:3,act:1,graph:0,runs:0,acts:8,trig:'agent',pr:0,tier:'0.1',pages:0},
+ capture:{n:'Autonomous invoice capture & triage',conv:0,lic:0,model:'gen',ans:0,act:0,graph:0,runs:4400,acts:8,trig:'auto',pr:1,tier:'0.1',pages:1},
+};
+$('cPreset').innerHTML=Object.entries(PRE).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+function load(){const p=PRE[$('cPreset').value];$('cConv').value=p.conv;$('cLic').value=p.lic;$('cModel').value=p.model;$('cAns').value=p.ans;$('cAct').value=p.act;$('cGraph').value=p.graph;$('fRuns').value=p.runs;$('fActs').value=p.acts;$('fTrig').value=p.trig;$('fPr').value=p.pr;$('fTier').value=p.tier;$('fPages').value=p.pages;calc()}
+$('cPreset').onchange=load;
+document.querySelectorAll('#p5 input,#p5 select').forEach(e=>{if(e.id!=='cPreset')e.oninput=e.onchange=calc});
+function calc(){const v=id=>+$(id).value||0;
+ const conv=v('cConv'),charged=conv*(1-Math.min(100,Math.max(0,v('cLic')))/100);
+ const ans=v('cAns'),acts=v('cAct'),graph=$('cGraph').value==='1',deep=$('cModel').value==='deep',tok=v('cTok');
+ const rows=[];
+ const genA=charged*ans*2; rows.push(['Generative answers (unlicensed share)',genA]);
+ if(graph)rows.push(['Tenant graph grounding',charged*ans*10]);
+ rows.push(['Agent actions (tool / flow calls)',charged*acts*5]);
+ if(deep)rows.push(['Reasoning premium (tokens × 10 / 1,000)',charged*ans*tok*10/1000]);
+ const runs=v('fRuns'),fa=v('fActs'),auto=$('fTrig').value==='auto';
+ const fRunsCharged=auto?runs:runs*(1-Math.min(100,Math.max(0,v('cLic')))/100);
+ rows.push([`Agent flow actions (${auto?'autonomous: all runs billed':'billed for unlicensed share'})`,fRunsCharged*fa/100*13]);
+ const pr=v('fPr'),tier=$('fTier').value;
+ const prCost=tier==='prem'?pr*3000*10/1000:pr*(+tier);
+ rows.push(['AI prompt steps in flows',fRunsCharged*prCost]);
+ rows.push(['Document pages processed',fRunsCharged*v('fPages')*8]);
+ const tot=rows.reduce((a,r)=>a+r[1],0);
+ $('oCred').textContent=Math.round(tot).toLocaleString();$('oUsd').textContent='$'+(tot*0.01).toLocaleString(undefined,{maximumFractionDigits:0});$('oPack').textContent=(tot/25000).toFixed(2);
+ $('oBreak').innerHTML='<tr><th>Component</th><th style="text-align:right">Credits / month</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${Math.round(r[1]).toLocaleString()}</td></tr>`).join('')+`<tr><td colspan="2" style="font-size:12.5px;color:#666">Assumes interactive use by M365 Copilot-licensed users isn't charged (fair use), and that the unlicensed share also applies to agent-called flow runs. Rates from Microsoft Learn (Oct 2026); $0.01 per credit pay-as-you-go.</td></tr>`}
+load();
+</script>
+</body>
+</html>
